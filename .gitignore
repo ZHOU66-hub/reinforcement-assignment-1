@@ -2,8 +2,5 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-# LaTeX build products (compile report/report.tex yourself, see README)
-report/*.aux
-report/*.log
-report/*.out
-report/report.pdf
+# local LaTeX report (submitted separately, not part of this repository)
+report/

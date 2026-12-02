@@ -11,8 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RESULTS = os.path.join(ROOT, "results")     # PNG figures, tables, summaries, saved arrays
-REPORT = os.path.join(ROOT, "report")       # vector figures included by report/report.tex
+RESULTS = os.path.join(ROOT, "results")     # figures (PNG + vector PDF), tables, summaries, arrays
 
 # ----------------------------------------------------------- numerical settings
 ETA = 1e-8                    # Task 1: VI stops when max_x |v_{k+1}(x) - v_k(x)| <= ETA
@@ -40,12 +39,11 @@ def style_axes(ax):
 
 
 def save_figure(fig, png_name, pdf_name):
-    """Save the same figure as results/<png_name> (300 dpi) and report/<pdf_name> (vector)."""
+    """Save the same figure as results/<png_name> (300 dpi) and results/<pdf_name> (vector)."""
     os.makedirs(RESULTS, exist_ok=True)
-    os.makedirs(REPORT, exist_ok=True)
     fig.tight_layout(pad=0.3)
     fig.savefig(os.path.join(RESULTS, png_name), dpi=300, facecolor=C_SURF)
-    fig.savefig(os.path.join(REPORT, pdf_name), facecolor=C_SURF)
+    fig.savefig(os.path.join(RESULTS, pdf_name), facecolor=C_SURF)
     plt.close(fig)
 
 

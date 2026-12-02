@@ -6,8 +6,8 @@ from v_0 = 0, terminal values kept at 0, stopping when max_x |v_{k+1} - v_k| <= 
 The expectation is exact: all 2^d return vectors are enumerated in env.MarketMDP.
 
 Outputs
-  results/fig1_value_iteration.png, report/value_iteration.pdf   (Figure 1)
-  results/task1_summary.md                                       (numbers quoted in the report)
+  results/fig1_value_iteration.png, results/value_iteration.pdf   (Figure 1)
+  results/task1_summary.md                                       (numbers quoted in the write-up)
 
 Run:  python task1_value_iteration.py
 """

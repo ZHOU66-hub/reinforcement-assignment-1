@@ -69,13 +69,13 @@ python task3_monte_carlo.py --plot-only   # redraw Figure 3 from results/mc_runs
 
 | File | Written by | Contents |
 |---|---|---|
-| `results/fig1_value_iteration.png`, `report/value_iteration.pdf` | Task 1 | Figure 1 |
+| `results/fig1_value_iteration.png`, `results/value_iteration.pdf` | Task 1 | Figure 1 |
 | `results/task1_summary.md` | Task 1 | tolerance, sweeps, error bound, final value, greedy policy |
-| `results/fig2_policy_iteration.png`, `report/policy_iteration.pdf` | Task 2 | Figure 2 |
+| `results/fig2_policy_iteration.png`, `results/policy_iteration.pdf` | Task 2 | Figure 2 |
 | `results/table1_policies.md` / `.csv` | Task 2 | Table 1 (portfolio by policy round and wealth, plus the VI greedy choice) |
 | `results/task2_summary.md` | Task 2 | evaluation accuracy, rounds, VI–PI agreement, tie analysis |
 | `results/vstar.npy`, `results/pistar.npy` | Task 2 | benchmark v* and π* |
-| `results/fig3_mc_control.png`, `report/exploration_sensitivity.pdf` | Task 3 | Figure 3 |
+| `results/fig3_mc_control.png`, `results/exploration_sensitivity.pdf` | Task 3 | Figure 3 |
 | `results/table2_test.md` | Task 3 | Table 2 (exit fractions and mean weeks to exit, with exact values) |
 | `results/task3_summary.md` | Task 3 | seeds, start distribution, gap at every checkpoint, final policies, visit counts |
 | `results/task3_discussion.md` | written by hand from the Task 3 output | Figure 3 caption and discussion |

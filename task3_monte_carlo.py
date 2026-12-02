@@ -13,7 +13,7 @@ Runs (each with its own q_hat_0 = 0, its own RNG stream, same episode budget):
 Tie rule everywhere: among maximisers of q_hat(x, .), the lowest menu index.
 
 Outputs
-  results/fig3_mc_control.png, report/exploration_sensitivity.pdf   (Figure 3)
+  results/fig3_mc_control.png, results/exploration_sensitivity.pdf   (Figure 3)
   results/table2_test.md                                            (Table 2)
   results/task3_summary.md                                          (set-up, all checkpoints, policies)
   results/mc_runs.npz                                               (curves and final policies)

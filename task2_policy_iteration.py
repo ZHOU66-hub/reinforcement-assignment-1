@@ -7,9 +7,9 @@ portfolio on a tie. Stops when the policy is unchanged. The converged value is t
 numerical benchmark v* (saved for reference) and is compared with Task 1.
 
 Outputs
-  results/fig2_policy_iteration.png, report/policy_iteration.pdf   (Figure 2)
+  results/fig2_policy_iteration.png, results/policy_iteration.pdf   (Figure 2)
   results/table1_policies.md / .csv                                (Table 1)
-  results/task2_summary.md                                         (numbers quoted in the report)
+  results/task2_summary.md                                         (numbers quoted in the write-up)
   results/vstar.npy, results/pistar.npy                            (benchmark v*, pi*)
 
 Run:  python task2_policy_iteration.py
