@@ -116,14 +116,6 @@ The `results/` folder in this repository already contains the outputs of the run
 | Training budget / checkpoints | 300,000 episodes per run; 17 log-spaced checkpoints | `N_EPISODES`, `N_CHECKPOINTS` |
 | Test episodes (Table 2) | 20,000 per policy | `N_TEST` |
 
-## Report
-
-`report/report.tex` is the filled-in course template. It includes the three vector figures that
-Tasks 1–3 write to `report/`. To compile, use any LaTeX distribution, for example
-[Tectonic](https://tectonic-typesetting.github.io/):
-
-```bash
-cd report
 tectonic report.tex
 ```
 
