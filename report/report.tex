@@ -1,0 +1,81 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=0.88in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor}
+\definecolor{headingblue}{HTML}{174778}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={MH6832 Assignment 1: Portfolio optimization in a binomial market (Report)}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcommand{\sectiontitle}[1]{\par\addvspace{8pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\prompt}[1]{\textit{#1}}
+\newcommand{\blankcell}{\rule{1.5cm}{.35pt}}
+\newcommand{\plotresult}[2]{%
+  \par\IfFileExists{#1}{%
+    \begin{center}
+      \includegraphics[width=.9\linewidth,height=.20\textheight,keepaspectratio]{#1}%
+    \end{center}%
+  }{\prompt{[Insert figure]}\enspace}#2\par}
+\begin{document}
+\begin{center}
+  {\large\bfseries [MH6832] Reinforcement Learning for Finance}\par
+  {\Large\bfseries\color{headingblue}Assignment 1: Portfolio optimization in a binomial market}\par
+  Individual assignment report
+\end{center}
+
+\textbf{Full name}\quad\prompt{Your full name}\hfill
+\textbf{Matriculation number}\quad\prompt{Your NTU matriculation number}
+
+\sectiontitle{Market and wealth grid}
+$d=13$ stocks. For each stock a weekly mean $\mu_i\sim U[0.05\%,0.40\%]$, volatility $\sigma_i\sim U[1.5\%,5\%]$ and $p_i\sim U[0.45,0.60]$ are drawn with seed 2603914 (redrawn until the $p_i$ are distinct); then $r_i^{+}=\mu_i+\sigma_i\sqrt{(1-p_i)/p_i}$, $r_i^{-}=\mu_i-\sigma_i\sqrt{p_i/(1-p_i)}$ match both moments (about 3--21\% p.a.\ return, 11--32\% p.a.\ volatility).
+{\footnotesize\setlength{\tabcolsep}{2.6pt}
+\begin{center}\begin{tabular}{@{}l*{13}{c}@{}}\toprule
+$i$ & 1&2&3&4&5&6&7&8&9&10&11&12&13\\\midrule
+$r_i^+$ (\%) & 3.47&4.25&2.42&1.83&3.81&2.05&3.28&2.55&1.78&4.59&2.92&3.51&3.22\\
+$r_i^-$ (\%) & $-$3.68&$-$3.28&$-$1.78&$-$2.05&$-$4.98&$-$1.24&$-$3.56&$-$2.10&$-$1.40&$-$4.28&$-$3.21&$-$3.64&$-$3.87\\
+$p_i$ & .522&.452&.476&.544&.590&.499&.558&.526&.560&.502&.542&.546&.588\\\bottomrule
+\end{tabular}\end{center}}
+$x_0=100$, $L=90$, $H=110$; grid $\mathcal G=\{90,90.25,\dots,109.75\}$ (80 states); $\alpha=0.02$ ($\alpha x_0=2$), $\gamma=0.95$ (horizon $\approx20$ weeks). A whole-dollar grid floors away $\approx\$0.50$/week, more than the best portfolio's drift ($\$0.40$), so High was practically unreachable; the \$0.25 step cuts this bias to $\approx\$0.125$. Menu (\$ invested; weekly $\mathbb E[a\cdot Z]$, sd): \emph{defensive80} \$80 in the 3 lowest-volatility stocks (0.22, 0.80); \emph{balanced80} \$80 equally in all 13 (0.18, 0.70); \emph{quality80} \$80 in the 3 best mean/sd stocks (0.30, 0.87); \emph{volatile100} \$100 in the 3 most volatile (0.17, 2.41); \emph{concentrated100} \$100 in stock 6 (0.40, 1.65). $\min b(a)=80\le L$; at $x_0$ all five are feasible. Trade-off: \emph{concentrated100} has a higher mean than \emph{balanced80} (0.40 vs 0.18) but also a higher variance (2.71 vs 0.49): it gains wealth faster but risks larger weekly losses. High is reachable: from $x_0$, five consecutive up-weeks of stock 6 under \emph{concentrated100} (+\$2.05 each, floored to +\$2) give $Y\ge110=H$, an event of positive probability. Sixteen consecutive all-down weeks force Low under any policy, so $\tau<\infty$ a.s.; a pilot gives mean exit times of 74 (uniform) to 166 (optimal) weeks.
+
+\sectiontitle{Task 1. Value iteration}
+\plotresult{value_iteration.pdf}{\textbf{Figure 1.} $v_k(x_0)$ versus sweep $k$ (left) and log error (right). Final value at $x_0$: \textbf{16.919440}\quad Selected portfolio: \textbf{balanced80}.}
+Exact enumeration of all $2^{13}=8192$ return vectors; tolerance $\eta=10^{-8}$, reached after 319 sweeps, so $\|v_K-v^*\|_\infty\le\gamma\eta/(1-\gamma)=1.9\times10^{-7}$. Ties: lowest menu index within $10^{-10}$.
+
+\sectiontitle{Task 2. Policy iteration}
+\plotresult{policy_iteration.pdf}{\textbf{Figure 2.} $v_{\pi_j}(x_0)$ versus policy round $j$ (portfolio at $x_0$ in brackets).}
+\textbf{Table 1.} Portfolio choices at selected wealth levels.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wealth & Initial portfolio & After first improvement & Final portfolio\\
+\midrule
+90.00 & defensive80 & quality80 & quality80\\
+92.75 & defensive80 & balanced80 & quality80\\
+100.00 & defensive80 & balanced80 & balanced80\\
+109.25 & defensive80 & volatile100 & defensive80\\
+109.75 & defensive80 & volatile100 & volatile100\\
+\bottomrule
+\end{tabular}
+\end{center}
+Initial policy: \emph{defensive80} at every wealth (feasible everywhere). Evaluation: exact linear solve $(I-\gamma P_\pi)v=r_\pi$ under the known law (residual $3.6\times10^{-15}$); improvement keeps the current portfolio if within $10^{-10}$ of the best. Converged after 2 rounds (80, then 9 states changed): $v_{\pi_j}(x_0)=16.217128,\,16.908438,\,16.919440$. The benchmark $v^*(x_0)=16.919440$; $\max_x|v_{\text{VI}}-v^*|=1.6\times10^{-7}$, within the bound above. Greedy choices agree at all 80 states, so no differences arise from ties; the closest call ($x=96.75$, \emph{quality80} over \emph{balanced80}) has a $Q^*$ margin of $10^{-4}\gg$ the numerical error. Near $H$ the optimum switches to riskier \emph{volatile100}: exiting High ends the stream of weekly utility, so $v^*$ peaks near $x_0$.
+
+\sectiontitle{Task 3. First-visit Monte Carlo control}
+Training uses only sampled Bernoulli returns. Each run starts with $\hat q_0=0$; ties go to the lowest menu index, so the initial policy is \emph{defensive80} at every wealth. Seeds: \texttt{SeedSequence(2603914).spawn(5)}, streams 0--2 for training (ES, $\varepsilon=0.05$, $\varepsilon=0.25$), 3--4 for testing. Exploring starts: $(X_0,A_0)$ uniform over all 320 feasible pairs; $\varepsilon$-greedy runs start at $x_0$. Budget: 300{,}000 episodes per run, 17 log-spaced checkpoints; the 50{,}000-step safety cap was never hit.
+\plotresult{exploration_sensitivity.pdf}{\textbf{Figure 3.} Optimality gap $v^*(x_0)-v_{\pi_n}(x_0)$ after $n$ training episodes, each frozen $\pi_n$ evaluated exactly: greedy for exploring starts, the actual $\varepsilon$-greedy policy (solid) for $\varepsilon\in\{0.05,0.25\}$; dashed lines show their greedy parts. $g_n(x_0)$ at first $\to$ last checkpoint: ES defensive80 $\to$ balanced80; $\varepsilon=0.05$ defensive80 $\to$ balanced80; $\varepsilon=0.25$ defensive80 $\to$ balanced80. Final gaps 0.202, 0.218, 0.653. Exploration has a cost: even with greedy part $\pi^*$, the $\varepsilon$-greedy policy loses 0.116 ($\varepsilon=0.05$) or 0.598 ($\varepsilon=0.25$), so $\varepsilon=0.25$ sits near its floor, yet its better-explored greedy part is closer to optimal (0.052 vs 0.094). Before $\approx$300 episodes noisy returns make policies worse than the start; afterwards gaps shrink slowly ($\propto 1/\sqrt{N}$). Even at 300k episodes 23--27 states differ from $\pi^*$, where $Q^*$ margins ($\sim10^{-4}$) are far below Monte Carlo noise.}\par\smallskip
+\textbf{Table 2.} Exit outcomes from $x_0$ ($N=20{,}000$ fresh episodes per final policy).
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Policy & Fraction $Y_\tau<L$ & Fraction $Y_\tau\ge H$ & Mean $\tau$ (weeks)\\
+\midrule
+Greedy after exploring starts & 0.0367 & 0.9634 & 127.2 $\pm$ 0.6\\
+$\varepsilon$-greedy ($\varepsilon=0.05$) & 0.0495 & 0.9505 & 134.8 $\pm$ 0.7\\
+\bottomrule
+\end{tabular}
+\end{center}
+These agree with exact values (ES: $\mathbb E\tau=127.3$, $P(\text{High})=0.963$; $\pi^*$: 166.4, 0.954). Trade-off: at many wealth levels in $[97,109]$ the ES policy holds \emph{quality80} (mean 0.30, sd 0.87) where $\pi^*$ holds \emph{balanced80} (0.18, 0.70). The extra drift exits High more often (96.3\% vs 95.4\%) but 39 weeks sooner, losing weekly utility and costing 0.20 in value. The $\varepsilon$-greedy policy's random trades into \emph{volatile100} or \emph{concentrated100} raise its Low exits to 5.0\%.
+
+\sectiontitle{Remark}
+None.
+\end{document}
