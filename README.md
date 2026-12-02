@@ -116,7 +116,4 @@ The `results/` folder in this repository already contains the outputs of the run
 | Training budget / checkpoints | 300,000 episodes per run; 17 log-spaced checkpoints | `N_EPISODES`, `N_CHECKPOINTS` |
 | Test episodes (Table 2) | 20,000 per policy | `N_TEST` |
 
-tectonic report.tex
-```
 
-You can also upload `report/report.tex` and the three figure PDFs to Overleaf.
